@@ -1,0 +1,44 @@
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: actualbudget-backup
+  namespace: finance-actualbudget-production
+spec:
+  paused: true
+  sourcePVC: actualbudget
+  trigger:
+    schedule: "*/30 * * * *"
+  restic:
+    copyMethod: Snapshot
+    pruneIntervalDays: 14
+    repository: actualbudget-restic-repository
+    retain:
+      hourly: 6
+      daily: 5
+      weekly: 4
+      monthly: 2
+      yearly: 1
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: gitea-shared-storage-backup
+  namespace: forgejo
+spec:
+  paused: true
+  sourcePVC: gitea-shared-storage
+  trigger:
+    schedule: "*/30 * * * *"
+  restic:
+    copyMethod: Snapshot
+    moverSecurityContext:
+      runAsGroup: 0
+      runAsUser: 0
+    pruneIntervalDays: 14
+    repository: gitea-shared-storage-restic-repository
+    retain:
+      hourly: 6
+      daily: 5
+      weekly: 4
+      monthly: 2
+      yearly: 1
