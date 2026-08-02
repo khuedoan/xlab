@@ -4,8 +4,10 @@ metadata:
   name: docs
 spec:
   source:
-    kind: image
-    reference: registry.registry.svc.cluster.local/apps/khuedoan/homelab:606a2557fb7b20630cf4a3c817c33f4ee8048d49
+    kind: git
+    repository: khuedoan/homelab
+    branch: master
+  resolvedImage: registry.registry.svc.cluster.local/apps/khuedoan/homelab:606a2557fb7b20630cf4a3c817c33f4ee8048d49
   replicas: 2
   port: 80
   domains:
