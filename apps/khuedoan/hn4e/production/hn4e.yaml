@@ -4,8 +4,10 @@ metadata:
   name: hn4e
 spec:
   source:
-    kind: image
-    reference: registry.registry.svc.cluster.local/apps/khuedoan/hn4e:1df645dc68d69bc130bfb39b5e2079b896457053
+    kind: git
+    repository: khuedoan/hn4e
+    branch: master
+  resolvedImage: registry.registry.svc.cluster.local/apps/khuedoan/hn4e:1df645dc68d69bc130bfb39b5e2079b896457053
   port: 3001
   domains:
     - hn4e.khuedoan.com

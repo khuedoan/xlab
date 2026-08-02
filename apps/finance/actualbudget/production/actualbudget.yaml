@@ -6,6 +6,8 @@ spec:
   source:
     kind: image
     reference: docker.io/actualbudget/actual-server:latest-alpine
+  resolvedImage: docker.io/actualbudget/actual-server@sha256:1449173e2221eb9387da866723808a1fa32a3e92e5cca5df65dc90a532c81ac8
+  replicas: 0
   port: 5006
   domains:
     - budget.khuedoan.com
