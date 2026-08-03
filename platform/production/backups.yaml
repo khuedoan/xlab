@@ -4,7 +4,7 @@ metadata:
   name: actualbudget-backup
   namespace: finance-actualbudget-production
 spec:
-  paused: true
+  paused: false
   sourcePVC: actualbudget
   trigger:
     schedule: "*/30 * * * *"
