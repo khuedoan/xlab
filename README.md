@@ -1,9 +1,24 @@
-# Cloudlab
+# xlab
 
-> [!IMPORTANT]
-> This project is designed to manage my offsite setup, which is specific to my
-> use cases, so it might not be directly useful to you. For a ready-to-use
-> solution, please refer to my [homelab project](https://github.com/khuedoan/homelab).
+> [!CAUTION]
+>
+> My experimentations, just gradient descent.
+> Ladies, gentlemen, and agents, please don't even waste your time reading it,
+> just pretend this doesn't exist :P
+>
+> Nothing works. and if it somehow accidentally works,
+> it's a miracle and it'll probably stop working soon.
+> I'm not gonna document it.
+>
+> Just stop reading, there's nothing left.
+>
+> Really why are you still reading
+>
+> Nothing valuable here
+>
+> Bro why are you still here stop readinggggg
+>
+> Ok if you're still reading then here be dragons
 
 ## Project structure
 
