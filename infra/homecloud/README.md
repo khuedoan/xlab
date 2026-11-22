@@ -75,7 +75,7 @@ make enroll username=khuedoan
 
 ## Create VMs
 
-Define the VM in `./instance/{name}.yaml`, then run:
+Define the VM in `instances/{name}.yaml`. From `infra/homecloud/`, run:
 
 ```sh
 make vm name=codeserver
