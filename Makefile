@@ -1,7 +1,7 @@
 .POSIX:
 .PHONY: default compose infra bootstrap vendor platform secrets test fmt tidy update
 
-env ?= $(shell ls infra | fzf --prompt "Select environment: ")
+env ?= $(shell printf '%s\n' $(patsubst infra/%/root.hcl,%,$(wildcard infra/*/root.hcl)) | fzf --prompt "Select environment: ")
 KUBECONFIG ?= $(shell terragrunt output --working-dir infra/${env}/nixos -raw kubeconfig_path 2>/dev/null)
 
 default: infra platform
