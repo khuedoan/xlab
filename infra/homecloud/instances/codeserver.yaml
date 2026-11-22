@@ -1,6 +1,6 @@
 config:
   limits.cpu: "6"
-  limits.memory: 16GiB
+  limits.memory: 8GiB
 devices:
   eth0:
     boot.priority: "10"
@@ -13,7 +13,7 @@ devices:
     boot.priority: "20"
     path: /
     pool: default
-    size: 128GiB
+    size: 256GiB
     type: disk
   tpm:
     type: tpm
