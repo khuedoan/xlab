@@ -14,7 +14,7 @@ resource "cloudflare_record" "cluster" {
   zone_id = cloudflare_zone.khuedoan_com.id
   type    = "A"
   name    = "cloudlab"
-  value   = "168.138.100.103"
+  content = "168.138.100.103"
   ttl     = 1 # Auto
   proxied = false
 }
@@ -24,7 +24,7 @@ resource "cloudflare_record" "cluster_wildcard" {
   zone_id = cloudflare_zone.khuedoan_com.id
   type    = "A"
   name    = "*.cloudlab"
-  value   = "168.138.100.103"
+  content = "168.138.100.103"
   ttl     = 1 # Auto
   proxied = false
 }
@@ -35,7 +35,7 @@ resource "cloudflare_record" "cloudlab" {
   zone_id = cloudflare_zone.khuedoan_com.id
   type    = "AAAA"
   name    = each.key
-  value   = local.cloudlab_ipv6_address
+  content = local.cloudlab_ipv6_address
   ttl     = 1 # Auto
   proxied = true
 }
@@ -44,7 +44,7 @@ resource "cloudflare_record" "production" {
   zone_id = cloudflare_zone.khuedoan_com.id
   type    = "AAAA"
   name    = "*.production"
-  value   = local.cloudlab_ipv6_address
+  content = local.cloudlab_ipv6_address
   ttl     = 1 # Auto
   proxied = false
 }

@@ -11,7 +11,7 @@ resource "cloudflare_record" "yggdrasil" {
   zone_id = cloudflare_zone.khuedoan_com.id
   type    = "AAAA"
   name    = "${each.key}.mesh"
-  value   = each.value
+  content = each.value
   ttl     = 1 # Auto
   proxied = false
 }

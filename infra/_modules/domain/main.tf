@@ -1,6 +1,7 @@
 resource "cloudflare_zone" "khuedoan_com" {
-  zone = "khuedoan.com"
-  plan = "free"
+  account_id = var.cloudflare_account_id
+  zone       = "khuedoan.com"
+  plan       = "free"
 }
 
 resource "cloudflare_zone_settings_override" "settings" {
@@ -11,13 +12,28 @@ resource "cloudflare_zone_settings_override" "settings" {
   }
 }
 
-resource "cloudflare_page_rule" "www" {
+resource "cloudflare_ruleset" "redirects" {
   zone_id = cloudflare_zone.khuedoan_com.id
-  target  = "${cloudflare_zone.khuedoan_com.zone}/*"
-  actions {
-    forwarding_url {
-      url         = "https://www.${cloudflare_zone.khuedoan_com.zone}/$1"
-      status_code = 302
+  name    = "Single Redirects"
+  kind    = "zone"
+  phase   = "http_request_dynamic_redirect"
+
+  rules {
+    ref         = "apex_to_www"
+    description = "Redirect the apex domain to www"
+    expression  = "http.host eq \"${cloudflare_zone.khuedoan_com.zone}\""
+    action      = "redirect"
+    enabled     = true
+
+    action_parameters {
+      from_value {
+        status_code           = 302
+        preserve_query_string = true
+
+        target_url {
+          expression = "concat(\"https://www.${cloudflare_zone.khuedoan_com.zone}\", http.request.uri.path)"
+        }
+      }
     }
   }
 }
@@ -26,7 +42,7 @@ resource "cloudflare_record" "apex" {
   zone_id = cloudflare_zone.khuedoan_com.id
   type    = "A"
   name    = "@"
-  value   = "192.0.2.1"
+  content = "192.0.2.1"
   ttl     = 1 # Auto
   proxied = true
 }
@@ -35,7 +51,7 @@ resource "cloudflare_record" "status" {
   zone_id = cloudflare_zone.khuedoan_com.id
   type    = "CNAME"
   name    = "status"
-  value   = "statuspage.betteruptime.com"
+  content = "statuspage.betteruptime.com"
   ttl     = 1 # Auto
 }
 
@@ -43,6 +59,6 @@ resource "cloudflare_record" "atproto" {
   zone_id = cloudflare_zone.khuedoan_com.id
   type    = "TXT"
   name    = "_atproto"
-  value   = "did=did:plc:ofttkfp5kimy6ewfox5ik52c"
+  content = "did=did:plc:ofttkfp5kimy6ewfox5ik52c"
   ttl     = 1 # Auto
 }

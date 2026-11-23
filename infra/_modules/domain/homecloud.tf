@@ -12,7 +12,7 @@ resource "cloudflare_record" "homecloud_records" {
   zone_id = cloudflare_zone.khuedoan_com.id
   type    = "AAAA"
   name    = each.key
-  value   = local.homecloud_ipv6_address
+  content = local.homecloud_ipv6_address
   ttl     = 1 # Auto
   proxied = false
 }
