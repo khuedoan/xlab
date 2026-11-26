@@ -124,14 +124,6 @@ Configuration files:
 
 <details>
 
-<summary>Terraform Cloud</summary>
-
-- Create a Terraform Cloud account at <https://app.terraform.io>
-
-</details>
-
-<details>
-
 <summary>Oracle Cloud</summary>
 
 - Create an Oracle Cloud account at <https://cloud.oracle.com>
