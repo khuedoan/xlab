@@ -1,5 +1,4 @@
 locals {
-  cloudlab_ipv6_address = "2a01:4f9:3a:20ef::2"
   cloudlab_records = toset([
     "budget",
     "code",
@@ -35,7 +34,7 @@ resource "cloudflare_record" "cloudlab" {
   zone_id = cloudflare_zone.khuedoan_com.id
   type    = "AAAA"
   name    = each.key
-  content = local.cloudlab_ipv6_address
+  content = var.cloudlab_ipv6_address
   ttl     = 1 # Auto
   proxied = true
 }
@@ -44,7 +43,7 @@ resource "cloudflare_record" "production" {
   zone_id = cloudflare_zone.khuedoan_com.id
   type    = "AAAA"
   name    = "*.production"
-  content = local.cloudlab_ipv6_address
+  content = var.cloudlab_ipv6_address
   ttl     = 1 # Auto
   proxied = false
 }

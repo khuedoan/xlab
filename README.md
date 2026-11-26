@@ -193,7 +193,7 @@ kubectl cluster-info
 
 ### Operations
 
-- [Manage the HomeCloud host and its Incus VMs](infra/homecloud/README.md)
+- [Manage the HomeCloud host and its Incus VMs](infra/production/homecloud/README.md)
 - [Rebuild environment](docs/how-to-guides/rebuild-environment.md)
 
 ## TODOs

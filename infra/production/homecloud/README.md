@@ -78,7 +78,7 @@ inside a VM. You can also SSH directly into guests with SSH configured.
 
 ## Create VMs
 
-Define the VM in `instances/{name}.yaml`. From `infra/homecloud/`, run:
+Define the VM in `instances/{name}.yaml`. From `infra/production/homecloud/`, run:
 
 ```sh
 make vm name=codeserver

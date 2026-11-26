@@ -3,12 +3,16 @@ include "root" {
   expose = true
 }
 
-# TODO refactor this after import
 terraform {
   source = "${find_in_parent_folders("_modules")}//domain"
+}
+
+locals {
+  hosts = read_terragrunt_config(find_in_parent_folders("hosts.hcl")).locals
 }
 
 inputs = {
   cloudflare_account_id = include.root.locals.secrets.cloudflare_account_id
   cloudflare_api_token  = include.root.locals.secrets.cloudflare_domain_api_token
+  cloudlab_ipv6_address = local.hosts.hetzner_metal["hetzner-metal-1"].ipv6_address
 }

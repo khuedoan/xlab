@@ -12,3 +12,7 @@ variable "cloudflare_api_token" {
     error_message = "The Cloudflare API token must not be empty."
   }
 }
+
+variable "cloudlab_ipv6_address" {
+  type = string
+}
