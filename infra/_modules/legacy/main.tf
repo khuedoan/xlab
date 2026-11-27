@@ -23,8 +23,8 @@ module "instance" {
   shape = {
     name = "VM.Standard.A1.Flex"
     config = {
-      cpus   = 4
-      memory = 24
+      cpus   = 2
+      memory = 12
     }
   }
 }
