@@ -24,6 +24,10 @@ variable "subnet_id" {
   type = string
 }
 
+variable "ipv6_subnet_cidr" {
+  type = string
+}
+
 variable "ssh_public_key" {
   description = "SSH public key to add to the instance"
   type        = string

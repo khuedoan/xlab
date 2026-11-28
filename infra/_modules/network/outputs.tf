@@ -5,3 +5,7 @@ output "vcn_id" {
 output "subnet_id" {
   value = oci_core_subnet.subnet.id
 }
+
+output "ipv6_subnet_cidr" {
+  value = oci_core_subnet.subnet.ipv6cidr_block
+}

@@ -15,11 +15,12 @@ resource "tls_private_key" "ssh" {
 }
 
 module "instance" {
-  source         = "../instance"
-  compartment_id = module.base.compartment_id
-  display_name   = "cloudlab"
-  subnet_id      = module.network.subnet_id
-  ssh_public_key = tls_private_key.ssh.public_key_openssh
+  source           = "../instance"
+  compartment_id   = module.base.compartment_id
+  display_name     = "cloudlab"
+  subnet_id        = module.network.subnet_id
+  ipv6_subnet_cidr = module.network.ipv6_subnet_cidr
+  ssh_public_key   = tls_private_key.ssh.public_key_openssh
   shape = {
     name = "VM.Standard.A1.Flex"
     config = {

@@ -85,3 +85,9 @@ resource "oci_core_public_ip" "public_ip" {
   lifetime       = "RESERVED"
   private_ip_id  = lookup(data.oci_core_private_ips.private_ip.private_ips[0], "id")
 }
+
+resource "oci_core_ipv6" "public_ipv6" {
+  lifetime        = "RESERVED"
+  vnic_id         = data.oci_core_vnic.vnic.id
+  ipv6subnet_cidr = var.ipv6_subnet_cidr
+}
