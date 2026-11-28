@@ -16,3 +16,7 @@ variable "cloudflare_api_token" {
 variable "cloudlab_ipv6_address" {
   type = string
 }
+
+variable "codeserver2_ipv4_address" {
+  type = string
+}
