@@ -27,18 +27,18 @@ secrets:
 		--settings settings.yaml
 
 test:
-	cd test && CLOUDLAB_ENV=${env} go test
+	cd toolbox && go test ./...
+	cd infra/_modules/tfstate && go test ./...
 
 fmt:
 	treefmt
 	yamlfmt \
-		--exclude infra/_modules/cluster/roles/secrets/vars/main.yml \
 		--exclude infra/*/secrets.yaml \
 		.
 	terragrunt hcl format
 	cd infra/_modules && tofu fmt -recursive
 	cd infra/_modules/tfstate && go fmt ./...
-	cd test && go fmt ./...
+	cd toolbox && go fmt ./...
 
 tidy: fmt
 	cd infra && terragrunt init --backend=false --lock=false --all

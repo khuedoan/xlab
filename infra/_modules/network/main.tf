@@ -1,10 +1,7 @@
 locals {
   protocols = {
-    all    = "all",
-    icmp   = "1",
-    icmpv6 = "58",
-    tcp    = "6",
-    udp    = "17"
+    all = "all"
+    tcp = "6"
   }
 }
 
@@ -46,22 +43,6 @@ resource "oci_core_security_list" "base" {
   }
 
   ingress_security_rules {
-    description = "Kubernetes API"
-    protocol    = local.protocols["tcp"]
-    source      = "${chomp(data.http.public_ipv4.response_body)}/32"
-
-    tcp_options {
-      source_port_range {
-        min = 1
-        max = 65535
-      }
-
-      min = 6443
-      max = 6443
-    }
-  }
-
-  ingress_security_rules {
     description = "HTTP"
     protocol    = local.protocols["tcp"]
     source      = "0.0.0.0/0"
@@ -90,22 +71,6 @@ resource "oci_core_security_list" "base" {
 
       min = 443
       max = 443
-    }
-  }
-
-  ingress_security_rules {
-    description = "Wireguard"
-    protocol    = local.protocols["udp"]
-    source      = "0.0.0.0/0"
-
-    udp_options {
-      source_port_range {
-        min = 1
-        max = 65535
-      }
-
-      min = 51820
-      max = 51820
     }
   }
 }

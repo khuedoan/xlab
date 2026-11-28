@@ -21,8 +21,6 @@
           mkShell {
             packages = [
               age
-              ansible
-              ansible-lint
               apacheHttpd
               fluxcd
               fzf

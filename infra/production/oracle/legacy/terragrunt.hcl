@@ -18,7 +18,6 @@ terraform {
 }
 
 inputs = {
-  tenancy_ocid   = include.root.locals.secrets.oracle_tenancy_ocid
-  vault_password = include.root.locals.secrets.vault_password
-  nixos_flake    = "${local.dotfiles}#${local.host}"
+  tenancy_ocid = include.root.locals.secrets.oracle_tenancy_ocid
+  nixos_flake  = "${local.dotfiles}#${local.host}"
 }
