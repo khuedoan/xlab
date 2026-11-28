@@ -26,7 +26,6 @@
               fzf
               gnumake
               go
-              k3d
               kubectl
               kubernetes-helm
               nixfmt-tree

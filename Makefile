@@ -1,13 +1,10 @@
 .POSIX:
-.PHONY: default compose infra bootstrap vendor platform secrets test fmt tidy update
+.PHONY: default infra bootstrap vendor platform secrets test fmt tidy update
 
 env ?= $(shell printf '%s\n' $(patsubst infra/%/root.hcl,%,$(wildcard infra/*/root.hcl)) | fzf --prompt "Select environment: ")
 KUBECONFIG ?= $(shell terragrunt output --working-dir infra/${env}/nixos -raw kubeconfig_path 2>/dev/null)
 
 default: infra platform
-
-compose:
-	docker compose up --build --detach
 
 infra:
 	cd infra/${env} && terragrunt apply --all
@@ -45,7 +42,3 @@ tidy: fmt
 
 update:
 	nix flake update
-
-clean:
-	docker compose down --remove-orphans --volumes
-	k3d cluster delete local
