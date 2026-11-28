@@ -3,6 +3,12 @@ include "root" {
   expose = true
 }
 
+# The codeserver2 cutover retires this k3s unit.
+exclude {
+  if      = true
+  actions = ["all_except_output"]
+}
+
 terraform {
   source = "${find_in_parent_folders("_modules")}//cluster"
 }

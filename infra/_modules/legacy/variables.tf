@@ -1,3 +1,7 @@
+variable "nixos_flake" {
+  type = string
+}
+
 variable "tenancy_ocid" {
   description = "The ID of the tenancy (same with the root compartment ID)"
   type        = string

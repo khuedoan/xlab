@@ -3,6 +3,11 @@ include "root" {
   expose = true
 }
 
+exclude {
+  if      = true
+  actions = ["all_except_output"]
+}
+
 terraform {
   source = "${find_in_parent_folders("_modules")}//secrets"
 }
