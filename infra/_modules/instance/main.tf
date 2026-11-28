@@ -29,6 +29,10 @@ resource "oci_core_instance" "instance" {
     ssh_authorized_keys = var.ssh_public_key
   }
 
+  instance_options {
+    are_legacy_imds_endpoints_disabled = true
+  }
+
   shape = var.shape.name
 
   source_details {
